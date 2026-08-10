@@ -21,24 +21,48 @@ Python solutions for Project Euler problems 0-99, organized into folders of ten 
 
 ## How to Run
 
-1. Install the classic notebook server:
+1. Create the environment (Python 3.14, dependencies pinned in `pyproject.toml`):
 
 ```
-pip install notebook
+uv sync
 ```
 
-2. Launch it from the repo root:
+2. Launch the notebook server from the repo root:
 
 ```
-jupyter notebook
+.venv/bin/jupyter notebook
 ```
 
 3. Open any problem notebook and execute the cells.
 
+Notebooks are self-contained: every solution is inlined in its own cells, with no
+shared helper modules. Almost all of them are pure standard library; a couple use
+numpy where a vectorized inner loop is what keeps them fast.
+
+## Execution time
+
+Every notebook runs end-to-end in under **1 second** from a cold kernel.
+
+![Cold execution time per notebook](euler_execution_times.png)
+
+`euler_notebook_timings.csv` holds the measurements and `euler_execution_times.png`
+is generated from it. To refresh both after changing a notebook:
+
+```
+.venv/bin/python tools/time_notebooks.py "problem 50-59/problem 51.ipynb"   # re-time specific notebooks
+.venv/bin/python tools/time_notebooks.py                                    # or re-time all 100
+.venv/bin/python tools/plot_times.py                                        # redraw the chart
+```
+
+Each notebook is timed in its own freshly started kernel, and the runs are
+sequential on purpose, since running them in parallel inflates the numbers
+through CPU contention.
+
 ## Notes
 
-- Some solutions rely on brute force, others on optimized techniques (prime sieves, dynamic programming, combinatorics, etc.).
-- Supporting helpers, runtime notes, and occasional alternative approaches are embedded directly in the notebooks.
+- Solutions favour the mathematical shortcut over brute force: closed forms, sieves, digit-multiset enumeration, Markov chains, and bitmask search where it pays off.
+- Each notebook opens with a markdown cell stating the problem and the approach actually implemented.
+- Supporting reasoning, derivations, and occasional alternative approaches are embedded directly in the notebooks.
 
 ## Progress
 

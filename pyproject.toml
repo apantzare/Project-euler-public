@@ -1,0 +1,16 @@
+[project]
+name = "project-euler-public"
+version = "0.1.0"
+description = "Project Euler notebooks for problems 0-99."
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel",
+    "matplotlib",
+    "nbclient",
+    "nbformat",
+    "notebook",
+    "numpy",
+]
+
+[tool.uv]
+package = false
