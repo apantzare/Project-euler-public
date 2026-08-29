@@ -25,6 +25,23 @@ import pathlib
 import nbformat
 from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError, CellTimeoutError
+from jupyter_client.manager import KernelManager
+
+# jupyter_client waits for the kernel process to exit by polling at 100 ms
+# intervals (KernelManager._async_wait, pollinterval=0.1), so a kernel that has
+# already exited is only noticed at the next tick. That charged every recorded
+# time up to 100 ms of pure sleep *after* the notebook had finished all its
+# work: measured 0.113 s of "teardown" for a `pass` notebook and 0.214 s once
+# anything was JIT-compiled, against 0.085 s and 0.129 s with a 1 ms poll. It is
+# dead time in the harness, not notebook execution, so poll finely instead.
+_ORIGINAL_WAIT = KernelManager._async_wait
+
+
+async def _fine_grained_wait(self, pollinterval=0.001):
+    return await _ORIGINAL_WAIT(self, pollinterval=0.001)
+
+
+KernelManager._async_wait = _fine_grained_wait
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "euler_notebook_timings.csv"
