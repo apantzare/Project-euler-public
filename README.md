@@ -21,7 +21,7 @@ Python solutions for Project Euler problems 0-99, organized into folders of ten 
 
 ## How to Run
 
-1. Create the environment (Python 3.14, dependencies pinned in `pyproject.toml`):
+1. Create the environment (Python 3.15, dependencies pinned in `pyproject.toml`):
 
 ```
 uv sync
