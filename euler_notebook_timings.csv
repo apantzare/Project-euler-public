@@ -58,7 +58,7 @@ seconds,status,path
 0.514,ok,problem 50-59/problem 56.ipynb
 0.520,ok,problem 50-59/problem 57.ipynb
 0.516,ok,problem 50-59/problem 58.ipynb
-0.632,ok,problem 50-59/problem 59.ipynb
+0.500,ok,problem 50-59/problem 59.ipynb
 0.517,ok,problem 60-69/problem 60.ipynb
 0.527,ok,problem 60-69/problem 61.ipynb
 0.495,ok,problem 60-69/problem 62.ipynb
@@ -77,7 +77,7 @@ seconds,status,path
 0.524,ok,problem 70-79/problem 75.ipynb
 0.434,ok,problem 70-79/problem 76.ipynb
 0.496,ok,problem 70-79/problem 77.ipynb
-0.596,ok,problem 70-79/problem 78.ipynb
+0.522,ok,problem 70-79/problem 78.ipynb
 0.499,ok,problem 70-79/problem 79.ipynb
 0.451,ok,problem 80-89/problem 80.ipynb
 0.504,ok,problem 80-89/problem 81.ipynb
